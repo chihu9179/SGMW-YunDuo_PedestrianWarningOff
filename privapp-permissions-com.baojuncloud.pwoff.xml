@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  可选：仅当把 APK 作为系统应用（/system/priv-app）安装时使用。
+  放到 /system/etc/permissions/privapp-permissions-com.baojuncloud.pwoff.xml，权限 644。
+-->
+<permissions>
+    <privapp-permissions package="com.baojuncloud.pwoff">
+        <permission name="android.car.permission.CAR_VENDOR_EXTENSION" />
+        <permission name="android.car.permission.CAR_INFO" />
+    </privapp-permissions>
+</permissions>

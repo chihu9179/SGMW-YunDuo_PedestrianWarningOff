@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.baojuncloud.pwoff"
+    android:versionCode="2"
+    android:versionName="1.1">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="31" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 宝骏云朵（EQ100）把行人警示放在 CarPropertyManager 的厂商属性 0x21705074 里。
+         云朵系统设置应用 com.sgmw.lingos.setting 声明了下面两个 car 权限，
+         普通第三方应用拿不到（signature|privileged），只有以 priv-app 方式安装并加入
+         权限白名单后才会被授予；普通安装时声明它们无害。 -->
+    <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION" />
+    <uses-permission android:name="android.car.permission.CAR_INFO" />
+
+    <application
+        android:label="行人警示自动关闭"
+        android:icon="@android:drawable/ic_lock_silent_mode"
+        android:allowBackup="false">
+
+        <!-- 车机上的 android.car 库；required=false，找不到也不会影响安装 -->
+        <uses-library android:name="android.car" android:required="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".GuardService"
+            android:exported="false" />
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
